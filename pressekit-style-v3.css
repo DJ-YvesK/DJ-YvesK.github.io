@@ -307,3 +307,16 @@
     margin-top: 16px;
   }
 }
+
+
+/* Live clip */
+.presskit-live-clip {
+  width: min(100%, 360px);
+  margin: 16px 0 0;
+}
+.presskit-live-clip video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #08090b;
+}
