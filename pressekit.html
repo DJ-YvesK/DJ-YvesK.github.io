@@ -11,13 +11,26 @@
   <title>Pressekit – YvesK | DJ aus dem Raum Leipzig</title>
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="stylesheet" href="style-new.css">
-  <link rel="stylesheet" href="pressekit-style-v3.css">
+  <link rel="stylesheet" href="pressekit-style-v3.css?v=emblem2">
+  <style>
+    .presskit-hero::before { content: none !important; }
+    .presskit-emblem {
+      position: absolute; z-index: 2; pointer-events: none;
+      left: max(5%, calc((100% - 1180px) / 2 + 5%));
+      top: 50%; transform: translateY(-50%);
+      width: clamp(200px, 26vw, 390px); height: auto; opacity: 1;
+    }
+    @media (max-width: 700px) {
+      .presskit-emblem { left: 3%; top: auto; bottom: 100px; transform: none; width: 185px; opacity: .65; }
+    }
+  </style>
 </head>
 <body class="presskit-body">
   <main class="presskit-wrapper">
     <header class="presskit-hero">
       <img class="presskit-hero-image" src="pressekit-stage-clean.jpg" alt="YvesK vor einem Clubpublikum" fetchpriority="high">
       <div class="presskit-hero-shade" aria-hidden="true"></div>
+      <img class="presskit-emblem" src="pressekit-emblem.png" alt="" aria-hidden="true">
       <div class="presskit-hero-content">
         <p class="presskit-kicker">DJ · RAUM LEIPZIG</p>
         <h1 class="presskit-title">YvesK</h1>
