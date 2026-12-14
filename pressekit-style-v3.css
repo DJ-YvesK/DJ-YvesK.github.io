@@ -320,25 +320,3 @@
   height: auto;
   background: #08090b;
 }
-
-
-/* Pressefotos */
-.presskit-photo-gallery { margin-top: 20px; }
-.presskit-photo-card img { aspect-ratio: 4 / 3; }
-.presskit-photo-card figcaption {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 14px;
-}
-.presskit-photo-card figcaption a,
-.presskit-photo-credit a {
-  color: #f0f3f6;
-  text-decoration: underline;
-  text-decoration-color: rgba(207, 220, 232, .5);
-  text-underline-offset: 3px;
-}
-.presskit-photo-card figcaption a:hover,
-.presskit-photo-credit a:hover { color: #fff; }
-.presskit-photo-credit { margin-top: 16px !important; }
