@@ -320,3 +320,30 @@
   height: auto;
   background: #08090b;
 }
+
+/* YvesK emblem behind the headline, kept quiet for legibility. */
+.presskit-hero::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  left: max(4%, calc((100% - 1180px) / 2 + 5%));
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(200px, 26vw, 390px);
+  aspect-ratio: 645 / 953;
+  background: url("pressekit-emblem.png") center / contain no-repeat;
+  opacity: .8;
+}
+.presskit-hero-content { position: relative; z-index: 1; }
+.presskit-title {
+  color: #e6e9ed;
+  background: linear-gradient(175deg, #fff 12%, #d2d7dd 56%, #f3f5f7 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+@media (max-width: 700px) {
+  .presskit-hero::before { left: 3%; top: auto; bottom: 100px; transform: none; width: 185px; opacity: .5; }
+}
