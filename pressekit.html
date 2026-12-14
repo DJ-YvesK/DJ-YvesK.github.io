@@ -22,7 +22,15 @@
     @media (max-width: 700px) {
       .presskit-title.presskit-wordmark { width: min(310px, 85%); margin-bottom: 16px; }
     }
-    .presskit-kicker { text-transform: none; letter-spacing: .16em; }
+    .presskit-kicker {
+      text-transform: none; letter-spacing: .14em;
+      font-size: clamp(1.2rem, 1.8vw, 1.65rem);
+      font-weight: 700; color: #e4e9ef;
+      margin: 0 0 14px; line-height: 1.25;
+    }
+    @media (max-width: 700px) {
+      .presskit-kicker { font-size: clamp(1.1rem, 4.5vw, 1.4rem); margin-bottom: 12px; }
+    }
     .presskit-hero::before { content: none !important; }
     .presskit-title {
       font-family: "Bahnschrift", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
