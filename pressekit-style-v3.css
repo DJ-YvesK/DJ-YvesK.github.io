@@ -347,3 +347,10 @@
 @media (max-width: 700px) {
   .presskit-hero::before { left: 3%; top: auto; bottom: 100px; transform: none; width: 185px; opacity: .5; }
 }
+
+/* Explicit stacking keeps the photo visible behind the shade and emblem. */
+.presskit-hero-image { z-index: 0; }
+.presskit-hero-shade { z-index: 1; pointer-events: none; }
+.presskit-hero::before { z-index: 2; }
+.presskit-hero-content { z-index: 3; }
+.presskit-soundwave { z-index: 3; pointer-events: none; }
