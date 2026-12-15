@@ -64,6 +64,24 @@
 @media (max-width: 700px) { .presskit-portfolio .presskit-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 420px) { .presskit-portfolio .presskit-gallery { grid-template-columns: minmax(0, 1fr); } }
 </style>
+<style>
+.presskit-downloads .press-download-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:14px 0 24px; }
+.presskit-downloads h3 { margin:24px 0 8px; font-size:1.15rem; }
+.press-download-card { border:1px solid #303438; border-radius:8px; overflow:hidden; background:#101214; min-width:0; }
+.press-portrait { display:block; width:100%; height:clamp(170px,24vw,300px); object-fit:cover; object-position:center 35%; }
+.press-download-info { padding:13px; display:flex; flex-direction:column; gap:7px; align-items:flex-start; }
+.press-download-info small,.press-download-note { color:#b6bcc2; }
+.press-download-actions { display:flex; flex-wrap:wrap; gap:7px; }
+.press-download-link { display:inline-block; padding:7px 10px; border:1px solid #555b61; border-radius:4px; color:#f0f2f4; font-size:.84rem; text-decoration:none; }
+.press-download-link:hover,.press-download-link:focus-visible { background:#272c30; border-color:#c8cdd1; }
+.press-logo-preview { height:105px; display:grid; place-items:center; padding:18px; }
+.press-logo-preview img { width:100%; max-width:245px; max-height:72px; }
+.press-logo-dark { background:#171a1d; } .press-logo-light { background:#e9e9e9; }
+.press-symbol-downloads { margin:14px 0; color:#d5d9dc; }
+.press-symbol-downloads summary { cursor:pointer; margin-bottom:9px; }
+.press-download-note { font-size:.88rem; }
+@media(max-width:480px) { .presskit-downloads .press-download-grid { gap:8px; } .press-download-info { padding:8px; } .press-portrait { height:145px; } .press-logo-preview { height:75px; padding:9px; } }
+</style>
 </head>
 <body class="presskit-body">
   <main class="presskit-wrapper">
@@ -146,6 +164,66 @@
           <button type="button" class="presskit-video-close" aria-label="Video schließen">×</button>
           <video controls playsinline preload="none" src="pressekit-live-v3.mp4"></video>
         </dialog>
+      </div>
+    </section>
+
+    <section class="presskit-block presskit-downloads" aria-labelledby="downloads-title">
+      <div class="presskit-icon" aria-hidden="true">↓</div>
+      <div class="presskit-copy">
+        <p class="presskit-label">PRESSE-DOWNLOADS</p>
+        <h2 id="downloads-title">Pressebilder &amp; Logos</h2>
+        <p>Bildmaterial für Veranstalter, Flyer, Social Media und Presse. Einzelne Dateien oder das gesamte Paket herunterladen.</p>
+        <h3>Portraits</h3>
+        <div class="press-download-grid">
+          <article class="press-download-card">
+            <img class="press-portrait" src="press-downloads/YvesK_Portrait_Farbe.jpg" alt="Digital bearbeitetes YvesK-Porträt in Farbe" loading="lazy">
+            <div class="press-download-info">
+              <strong>Portrait · Farbe</strong><small>JPG · 1086 × 1448 px</small>
+              <a class="press-download-link" href="press-downloads/YvesK_Portrait_Farbe.jpg" download>JPG herunterladen ↓</a>
+            </div>
+          </article>
+          <article class="press-download-card">
+            <img class="press-portrait" src="press-downloads/YvesK_Portrait_SW.jpg" alt="Digital bearbeitetes YvesK-Porträt in Schwarz-Weiß" loading="lazy">
+            <div class="press-download-info">
+              <strong>Portrait · Schwarz-Weiß</strong><small>JPG · 1086 × 1448 px</small>
+              <a class="press-download-link" href="press-downloads/YvesK_Portrait_SW.jpg" download>JPG herunterladen ↓</a>
+            </div>
+          </article>
+        </div>
+        <h3>Logos</h3>
+        <div class="press-download-grid">
+          <article class="press-download-card">
+            <div class="press-logo-preview press-logo-dark"><img src="press-downloads/YvesK_Logo_Weiss.svg" alt="YvesK Logo in Weiß" loading="lazy"></div>
+            <div class="press-download-info">
+              <strong>Logo · Weiß</strong><small>Für dunkle Hintergründe</small>
+              <div class="press-download-actions">
+                <a class="press-download-link" href="press-downloads/YvesK_Logo_Weiss.png" download>PNG ↓</a>
+                <a class="press-download-link" href="press-downloads/YvesK_Logo_Weiss.svg" download>SVG ↓</a>
+              </div>
+            </div>
+          </article>
+          <article class="press-download-card">
+            <div class="press-logo-preview press-logo-light"><img src="press-downloads/YvesK_Logo_Schwarz.svg" alt="YvesK Logo in Schwarz" loading="lazy"></div>
+            <div class="press-download-info">
+              <strong>Logo · Schwarz</strong><small>Für helle Hintergründe</small>
+              <div class="press-download-actions">
+                <a class="press-download-link" href="press-downloads/YvesK_Logo_Schwarz.png" download>PNG ↓</a>
+                <a class="press-download-link" href="press-downloads/YvesK_Logo_Schwarz.svg" download>SVG ↓</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <details class="press-symbol-downloads">
+          <summary>Nur das Kopfhörer-Symbol herunterladen</summary>
+          <div class="press-download-actions">
+            <a class="press-download-link" href="press-downloads/YvesK_Symbol_Weiss.png" download>Weiß · PNG ↓</a>
+            <a class="press-download-link" href="press-downloads/YvesK_Symbol_Weiss.svg" download>Weiß · SVG ↓</a>
+            <a class="press-download-link" href="press-downloads/YvesK_Symbol_Schwarz.png" download>Schwarz · PNG ↓</a>
+            <a class="press-download-link" href="press-downloads/YvesK_Symbol_Schwarz.svg" download>Schwarz · SVG ↓</a>
+          </div>
+        </details>
+        <p class="press-download-note">Die Porträts sind digital bearbeitet. Bei Fragen zu Bildnutzung oder Fotocredit bitte über das Booking Kontakt aufnehmen.</p>
+        <a class="presskit-button" href="press-downloads/YvesK_Pressepaket.zip" download>GESAMTES PRESSEPAKET · ZIP ↓</a>
       </div>
     </section>
 
