@@ -50,6 +50,20 @@
       .presskit-emblem { left: 3%; top: auto; bottom: 100px; transform: none; width: 185px; opacity: .3; }
     }
   </style>
+<style>
+.presskit-portfolio .presskit-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.presskit-video-trigger { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #111; color: white; cursor: pointer; }
+.presskit-video-trigger img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.presskit-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #ffffffb3; border-radius: 50%; background: #111a; padding-left: 3px; font-size: 17px; }
+.presskit-video-trigger:hover .presskit-play { background: #333e; }
+.presskit-video-trigger:focus-visible, .presskit-video-close:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+#presskit-video-dialog { width: min(92vw, 460px); max-width: 92vw; max-height: 90vh; padding: 42px 12px 12px; border: 1px solid #555; border-radius: 10px; background: #101113; color: white; }
+#presskit-video-dialog::backdrop { background: #000c; }
+#presskit-video-dialog video { display: block; width: 100%; max-height: 72vh; object-fit: contain; }
+.presskit-video-close { position: absolute; top: 4px; right: 9px; border: 0; background: transparent; color: white; font-size: 28px; cursor: pointer; }
+@media (max-width: 700px) { .presskit-portfolio .presskit-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .presskit-portfolio .presskit-gallery { grid-template-columns: minmax(0, 1fr); } }
+</style>
 </head>
 <body class="presskit-body">
   <main class="presskit-wrapper">
@@ -120,7 +134,18 @@
             <img src="pressekit-saal-v2.jpg" alt="Mobiles YvesK DJ-Setup in einem festlichen Saal" loading="lazy" style="object-position: center 72%;">
             <figcaption>Mobiles Setup</figcaption>
           </figure>
+          <figure class="presskit-media">
+            <button type="button" class="presskit-video-trigger" aria-label="YvesK live – Video abspielen" aria-haspopup="dialog">
+              <img src="pressekit-live-poster-v2.jpg" alt="" loading="lazy">
+              <span class="presskit-play" aria-hidden="true">▶</span>
+            </button>
+            <figcaption>YvesK live</figcaption>
+          </figure>
         </div>
+        <dialog id="presskit-video-dialog" aria-label="YvesK live">
+          <button type="button" class="presskit-video-close" aria-label="Video schließen">×</button>
+          <video controls playsinline preload="none" src="pressekit-live-v2.mp4"></video>
+        </dialog>
       </div>
     </section>
 
@@ -143,5 +168,19 @@
     <p>YvesK © 2026</p>
     <p>MAN DENKT ZU VIEL. UND TANZT ZU WENIG.</p>
   </footer>
+<script>
+(() => {
+  const dialog = document.getElementById('presskit-video-dialog');
+  const video = dialog.querySelector('video');
+  const trigger = document.querySelector('.presskit-video-trigger');
+  trigger.addEventListener('click', () => {
+    dialog.showModal();
+    video.play().catch(() => {});
+  });
+  dialog.querySelector('.presskit-video-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => { video.pause(); video.currentTime = 0; trigger.focus(); });
+})();
+</script>
 </body>
 </html>
