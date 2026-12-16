@@ -46,7 +46,7 @@
     :focus::placeholder { color: #bbc4ce }
     :focus-visible { outline: 3px solid #ff893d; outline-offset: 2px }
     .privacy-note, footer { font-size: 13px; text-shadow: 0 1px 3px black }
-    .ai-disclosure { margin: 8px 0 0; color: #c1c6cc; font-size: 12px; letter-spacing: .02em }
+    .scene .ai-disclosure { position:absolute; right:12px; bottom:10px; z-index:2; margin:0; padding:2px 6px; border-radius:3px; background:#05060866; color:#c1c6cc; font-size:11px; letter-spacing:.02em; text-align:right; text-shadow:0 1px 3px #000 }
     .privacy-note { margin: 0; color: #e4e9ef }
     button { border: none; background: #ff7517; color: #090909; font-weight: 400; font-size: 1rem; letter-spacing: .12em; text-transform: uppercase; min-height: 56px; cursor: pointer }
     button:hover { background: #ff903d }
@@ -76,7 +76,7 @@
 </head>
 <body>
 
-<div class="scene" aria-hidden="true"><img src="pressekit-hero-yvesk.svg" alt="" fetchpriority="high"></div>
+<div class="scene" role="img" aria-label="Titelmotiv, KI-generiert und digital bearbeitet"><img src="pressekit-hero-yvesk.svg" alt="" fetchpriority="high"><p class="ai-disclosure">Titelmotiv KI-generiert · digital bearbeitet</p></div>
 <main>
   <header>
     <img class="brand" width="3128" height="728" src="pressekit-yvesk-bold-italic.svg" alt="YvesK">
@@ -84,7 +84,6 @@
     <p class="events"><span>Firmen- &amp; Club-Events</span> · <span>Stadt- &amp; Vereinsfeste</span><br><span>Geburtstage</span> · <span>Privatfeiern</span></p>
     <p>Musik passend zum Anlass.</p>
     <p class="slogan">Man denkt zu viel.<br><strong>Und tanzt zu wenig.</strong></p>
-    <p class="ai-disclosure">Titelmotiv KI-generiert · digital bearbeitet</p>
   </header>
   <form id="booking-form" class="booking-form" action="https://formspree.io/f/mjkqnoja" method="POST">
 
