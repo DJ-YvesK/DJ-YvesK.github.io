@@ -9,7 +9,7 @@
     * { box-sizing: border-box }
     html { color-scheme: dark; background: #050608 }
     body { margin: 0; color: white; font: 16px/1.4 Arial, Helvetica, sans-serif }
-    .scene { position: fixed; inset: 0; pointer-events: none; overflow: hidden }
+    .scene { position: fixed; inset: 0 0 22px; pointer-events: none; overflow: hidden }
     .scene img { width: 100%; height: 100%; object-fit: cover; object-position: 76% top }
     .scene::after {
       content: ""; position: absolute; inset: 0;
@@ -46,7 +46,7 @@
     :focus::placeholder { color: #bbc4ce }
     :focus-visible { outline: 3px solid #ff893d; outline-offset: 2px }
     .privacy-note, footer { font-size: 13px; text-shadow: 0 1px 3px black }
-    .scene .ai-disclosure { position:absolute; right:12px; bottom:10px; z-index:2; margin:0; padding:2px 6px; border-radius:3px; background:#05060866; color:#c1c6cc; font-size:11px; letter-spacing:.02em; text-align:right; text-shadow:0 1px 3px #000 }
+    .ai-disclosure { position:fixed; right:12px; bottom:2px; z-index:2; margin:0; color:#aeb4bb; font-size:10px; letter-spacing:.02em; text-align:right }
     .privacy-note { margin: 0; color: #e4e9ef }
     button { border: none; background: #ff7517; color: #090909; font-weight: 400; font-size: 1rem; letter-spacing: .12em; text-transform: uppercase; min-height: 56px; cursor: pointer }
     button:hover { background: #ff903d }
@@ -76,7 +76,7 @@
 </head>
 <body>
 
-<div class="scene" role="img" aria-label="Titelmotiv, KI-generiert und digital bearbeitet"><img src="pressekit-hero-yvesk.svg" alt="" fetchpriority="high"><p class="ai-disclosure">Titelmotiv KI-generiert · digital bearbeitet</p></div>
+<div class="scene" aria-hidden="true"><img src="pressekit-hero-yvesk.svg" alt="" fetchpriority="high"></div>
 <main>
   <header>
     <img class="brand" width="3128" height="728" src="pressekit-yvesk-bold-italic.svg" alt="YvesK">
@@ -130,6 +130,7 @@
 <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></nav>
 </footer>
 </main>
+<p class="ai-disclosure">Titelmotiv KI-generiert · digital bearbeitet</p>
 
 </body>
 </html>
