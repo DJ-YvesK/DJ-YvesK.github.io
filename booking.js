@@ -1,3 +1,5 @@
+document.querySelectorAll("[data-current-year]").forEach(el => { el.textContent = new Date().getFullYear(); });
+
 document.getElementById("booking-form").addEventListener("submit", async function (e) {
   e.preventDefault();
 
